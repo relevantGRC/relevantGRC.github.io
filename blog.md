@@ -10,10 +10,7 @@ Welcome to my technical journal. Here you'll find papers, guides, and thoughts o
 
 ## Recent Posts
 <ul>
-  {% for post in site.posts %}
-    <li>
-      <span>{{ post.date | date: "%b %d, %Y" }}</span> — 
-      <a href="{{ post.url }}">{{ post.title }}</a>
-    </li>
-  {% endfor %}
+  <li><span>Jun 02, 2026</span> — <a href="/posts/ai-risk.html">Accelerating AI Risk Infrastructure</a></li>
+  <li><span>Jun 01, 2026</span> — <a href="/posts/evidence-as-code.html">Evidence as Code: How to Stop Collecting Screenshots and Start Automating Compliance Proof</a></li>
+  <li><span>Jun 01, 2026</span> — <a href="/posts/guardrails.html">Building Technical Guardrails: Shifting GRC to Code</a></li>
 </ul>
