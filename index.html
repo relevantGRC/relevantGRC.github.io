@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nathaniel Konu — Senior Compliance Engineer</title>
+  <title>Nathaniel Konu | GRC Engineer and Teacher</title>
+  <meta name="description" content="Nathaniel Konu teaches and builds practical GRC: policy as code, automated evidence, and the frameworks behind them.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -194,6 +195,7 @@
     .hero-action-buttons {
       display: flex;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -243,7 +245,7 @@
 
     .dashboard-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
       gap: 24px;
       margin-bottom: 24px;
     }
@@ -355,6 +357,7 @@
     .info-val {
       font-size: 14px;
       font-weight: 500;
+      text-align: right;
     }
 
     .info-val.highlight {
@@ -409,6 +412,10 @@
 
     /* --- RESPONSIVE ADAPTATIONS --- */
     @media (max-width: 968px) {
+      body {
+        flex-direction: column;
+      }
+
       aside {
         width: 100%;
         height: auto;
@@ -429,9 +436,12 @@
         display: none;
       }
 
-      .sidebar-nav.active {
+      aside.open .sidebar-nav {
         display: flex;
-        margin-top: 16px;
+      }
+
+      aside.open .nav-section-label {
+        display: block;
       }
 
       .sidebar-hamburger {
@@ -447,6 +457,8 @@
       main {
         margin-left: 0;
         padding: 40px 24px;
+        width: 100%;
+        min-width: 0;
       }
     }
   </style>
@@ -454,35 +466,35 @@
 
 <body>
 
-  <aside>
+  <aside id="sidebar">
     <div class="profile-header">
       <div class="avatar">NK</div>
       <div class="profile-meta">
         <div class="name">Nathaniel Konu</div>
-        <div class="title">Senior Compliance Engineer</div>
+        <div class="title">GRC Engineer and Teacher</div>
       </div>
       <button class="sidebar-hamburger" onclick="toggleSidebarMenu()" aria-label="Toggle navigation menu">☰</button>
     </div>
 
     <div class="nav-section-label">Explore</div>
-    <ul class="sidebar-nav" id="sidebarNav">
+    <ul class="sidebar-nav">
      <li class="nav-item active" data-target="about-view"><a onclick="switchView('about-view')">About <span class="index"></span></a></li>
      <li class="nav-item" data-target="labs-view"><a onclick="switchView('labs-view')">Projects <span class="index"></span></a></li>
     </ul>
     
     <div class="nav-section-label">Resources</div>
-    <ul class="sidebar-nav" id="sidebarNav">
-      <li class="nav-item active" data-target="mind-view"><a onclick="switchView('mind-view')">Thoughts <span class="index"></span></a></li>
+    <ul class="sidebar-nav">
+      <li class="nav-item" data-target="mind-view"><a onclick="switchView('mind-view')">Thoughts <span class="index"></span></a></li>
       <li class="nav-item" data-target="news-view"><a onclick="switchView('news-view')">YouTube <span class="index"></span></a></li>
       <!-- Turns the blog into a native dashboard tab -->
       <li class="nav-item" data-target="posts-view"><a onclick="switchView('posts-view')">Blog <span class="index"></span></a></li>
     </ul>
 
     <div class="nav-section-label">Connect</div>
-    <ul class="sidebar-nav" style="display: flex;">
+    <ul class="sidebar-nav">
       <li><a href="https://www.linkedin.com/in/nkonu/" target="_blank">LinkedIn <span class="index"></span></a></li>
       <li><a href="https://github.com/relevantGRC" target="_blank">GitHub <span class="index"></span></a></li>
-      <li><a href="https://www.youtube.com/@relevantGRC" target="_blank">Streaming <span class="index"></span></a></li>
+      <li><a href="https://www.youtube.com/@relevantGRC" target="_blank">YouTube channel <span class="index"></span></a></li>
       <li><a href="https://relevantGRC.github.io/Resume.pdf" download>Resume <span class="index"></span></a></li>
     </ul>
   </aside>
@@ -493,11 +505,12 @@
       <section class="hero-type-block">
         <h1>Hey, I'm Nathaniel.<br><span>I engineer compliance.</span></h1>
         <p class="hero-sub-text">
-          Bridging the gap between rigid enterprise GRC governance and modern infrastructure execution. 
-          I build technical guardrails, continuous mapping systems, and automated policy frameworks directly into the engineering loop.
+          I teach and build practical GRC: policy as code, automated evidence, and the frameworks behind them.
+          The lessons are on YouTube and the labs are on GitHub. Both are free.
         </p>
         <div class="hero-action-buttons">
-          <a onclick="switchView('labs-view')" class="btn btn-primary">Projects</a>
+          <a href="https://www.youtube.com/@relevantGRC?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-primary">Subscribe on YouTube</a>
+          <a onclick="switchView('labs-view')" class="btn btn-secondary">Projects</a>
           <a href="mailto:Nathanielkonu10@gmail.com" class="btn btn-secondary">Email</a>
         </div>
       </section>
@@ -505,16 +518,16 @@
       <div class="dashboard-grid">
         <div class="info-card">
           <div class="info-row">
-            <div class="info-label">Status</div>
-            <div class="info-val highlight">Open to Opportunities</div>
+            <div class="info-label">Now</div>
+            <div class="info-val highlight">Teaching GRC engineering</div>
           </div>
           <div class="info-row">
             <div class="info-label">Location</div>
             <div class="info-val">Texas</div>
           </div>
           <div class="info-row">
-            <div class="info-label">Organization</div>
-            <div class="info-val">Thermo Fisher Scientific</div>
+            <div class="info-label">Certified</div>
+            <div class="info-val">CISA / CISM</div>
           </div>
         </div>
 
@@ -707,7 +720,7 @@
         <div class="info-card" style="padding: 20px;">
           <h4 style="font-size:14px; margin-bottom:12px; color:var(--accent);">Accelerating AI Risk Infrastructure</h4>
           <div style="font-size:13px; color:var(--text-muted); display:flex; flex-direction:column; gap:8px;">
-            <p>As organizations rapidly spin up AI tools, mapping foundational technical data controls back to frameworks like <code>ISO 42001</code> isn't a future requirement it's a current infrastructure necessity.</p>
+            <p>As organizations rapidly spin up AI tools, mapping foundational technical data controls back to frameworks like <code>ISO 42001</code> isn't a future requirement. It's a current infrastructure necessity.</p>
           </div>
         </div>
       </div>
@@ -782,12 +795,11 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       
       // Close mobile navigation drawer if open
-      document.getElementById('sidebarNav').classList.remove('active');
+      document.getElementById('sidebar').classList.remove('open');
     }
 
     function toggleSidebarMenu() {
-      const nav = document.getElementById('sidebarNav');
-      nav.classList.toggle('active');
+      document.getElementById('sidebar').classList.toggle('open');
     }
 
     function toggleVideoDrop(id) {
