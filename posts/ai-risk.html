@@ -1,6 +1,127 @@
 <h3>Accelerating AI Risk Infrastructure</h3>
-<p style="color: var(--text-dark); font-size: 11px; margin-bottom: 12px;">Published: June 02, 2026</p>
+<p style="color: var(--text-dark); font-size: 11px; margin-bottom: 12px;">Published: June 02, 2026 · Updated: December 22, 2026</p>
 
-<p>As organizations rapidly spin up internal and external AI capabilities, mapping foundational technical data controls back to frameworks like <code>ISO 42001</code> is no longer a future roadmap item—it is an immediate infrastructure necessity.</p>
+<style>
+  .article h4 { font-size: 16px; font-weight: 700; margin: 28px 0 10px; }
+  .article p, .article ul, .article ol, .article .scroll { margin: 0 0 12px; }
+  .article ul, .article ol { padding-left: 22px; }
+  .article pre { margin: 0 0 14px; padding: 12px; border: 1px solid #2a2f3a; border-radius: 6px; overflow-x: auto; }
+  .article .scroll { overflow-x: auto; }
+  .article th, .article td { text-align: left; vertical-align: top; padding: 4px 16px 4px 0; }
+  .article a { color: var(--accent-teal); }
+</style>
+<div class="article">
 
-<p>Managing algorithmic risk requires a robust understanding of lifecycle management, data lineage, and continuous automated telemetry. We must treat model fine-tuning and deployment validation with the exact same rigor we apply to traditional infrastructure pipelines.</p>
+
+<p>A support team wants an AI tool that summarizes customer calls. The demo looks good, and they want it live by Friday. Who decides whether it is ready?</p>
+
+<p>In many companies the answer is a meeting. Someone asks about privacy, someone asks about accuracy, and the answers end up in a chat thread. Six months later, nobody can show what was checked.</p>
+
+<p>You already have a better way to handle this. Software goes through a pipeline with tests and approvals, and an AI system can go through one too.</p>
+
+<h4>Write one record for each AI system</h4>
+
+<p>Start with a small file that sits next to the system's code. It answers the questions an auditor, a customer or your own leadership will ask. This is a made-up example for the call summary tool:</p>
+
+<pre><code>{
+  "system": "Support call summarizer",
+  "owner": "Head of Customer Support",
+  "intended_use": "Draft call summaries that an agent checks before saving",
+  "data_sources": [
+    { "name": "Call transcripts", "origin": "" }
+  ],
+  "test": { "score": 0.88, "minimum": 0.95 }
+}</code></pre>
+
+<p>Look closely and you can see trouble. The data has no stated origin, the test score is below the team's own minimum, and two answers are missing completely.</p>
+
+<h4>Let a rule read the record</h4>
+
+<p>People miss gaps like these when they are in a hurry. A rule will not. This one is written in Rego, for Open Policy Agent:</p>
+
+<pre><code>package ai.release
+
+required := {
+  "owner": "No named owner",
+  "intended_use": "Intended use is not written down",
+  "impact_assessed_on": "No impact assessment date",
+  "monitoring": "No monitoring plan",
+}
+
+deny contains message if {
+  some field, message in required
+  not filled(input, field)
+}
+
+deny contains "Data origin is missing" if not data_is_traced
+
+deny contains "Test score is missing or too low" if not test_passed
+
+filled(record, field) if count(trim_space(record[field])) &gt; 0
+
+data_is_traced if {
+  count(input.data_sources) &gt; 0
+  every source in input.data_sources {
+    filled(source, "origin")
+  }
+}
+
+test_passed if {
+  is_number(input.test.score)
+  is_number(input.test.minimum)
+  input.test.score &gt;= input.test.minimum
+}</code></pre>
+
+<p>Save the two files as <code>record.json</code> and <code>release.rego</code>, then run:</p>
+
+<pre><code>opa eval --fail-defined --format raw \
+  -d release.rego -i record.json 'data.ai.release.deny[_]'</code></pre>
+
+<p>For the record above, it prints:</p>
+
+<pre><code>Data origin is missing
+No impact assessment date
+No monitoring plan
+Test score is missing or too low</code></pre>
+
+<p>The command also returns an error code, so a pipeline stops there. Once the team fills the gaps and the score reaches the minimum, it prints nothing and the release can move on to a person for approval.</p>
+
+<h4>Test the rule too</h4>
+
+<p>The first version of this rule had a hole. Given an empty record, it never mentioned the missing owner. It also accepted a test score written as the word "high."</p>
+
+<p>So feed your rule bad records before you trust it: an empty one, one with blank answers, and one with the wrong kind of value. Every one of them should fail.</p>
+
+<h4>Where this fits in ISO 42001</h4>
+
+<p>ISO 42001 is the management system standard for AI. Each answer in the record supports a control in its Annex A:</p>
+
+<div class="scroll"><table>
+  <tr><th>In the record</th><th>ISO 42001 control</th><th>NIST AI RMF</th></tr>
+  <tr><td>Owner</td><td>A.3.2 AI roles and responsibilities</td><td>Govern</td></tr>
+  <tr><td>Intended use</td><td>A.9.4 Intended use of the AI system</td><td>Map</td></tr>
+  <tr><td>Impact assessment date</td><td>A.5.3 Documentation of AI system impact assessments</td><td>Map</td></tr>
+  <tr><td>Data origin</td><td>A.7.5 Data provenance</td><td>Map</td></tr>
+  <tr><td>Test score</td><td>A.6.2.4 AI system verification and validation</td><td>Measure</td></tr>
+  <tr><td>Monitoring</td><td>A.6.2.6 AI system operation and monitoring</td><td>Manage</td></tr>
+</table></div>
+
+<p>The NIST column shows the closest function in its AI Risk Management Framework. NIST does not publish this match, so adjust it to fit your program.</p>
+
+<h4>What the rule cannot decide</h4>
+
+<p>The rule checks that an impact assessment has a date. It cannot tell you whether the assessment was any good, or whether customers would be comfortable with their calls being used this way. A person still has to read it, and that person needs the authority to say no.</p>
+
+<p>Passing once is not enough either. Run the check again when the model, the data or the use changes. If a supplier provides the model, ask them to tell you when it changes.</p>
+
+<h4>Try it this week</h4>
+
+<ol>
+  <li>List the AI tools your company already uses, including the ones inside products you buy.</li>
+  <li>Pick the one that affects people the most.</li>
+  <li>Fill in the record for it. The blanks are your first risk list.</li>
+  <li>Add the rule once the record makes sense to the team.</li>
+</ol>
+
+<p>If the standard is new to you, start with my video, <a href="https://www.youtube.com/watch?v=fWfb98diM8E" target="_blank" rel="noopener">What is ISO 42001?</a> My <a href="https://github.com/relevantGRC/grc-suite/tree/main/AI%20Compliance" target="_blank" rel="noopener">AI Compliance notes</a> on GitHub cover ISO 42001 and the NIST AI RMF, and they are still growing.</p>
+</div>
