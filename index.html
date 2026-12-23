@@ -959,8 +959,14 @@
           return response.text();
         })
         .then(htmlContent => {
-          // Injects the content safely into your dark theme window
-          readerDiv.innerHTML = htmlContent;
+          // Each article is a full page. Show only its text here, with a link to the page itself.
+          const page = new DOMParser().parseFromString(htmlContent, 'text/html');
+          readerDiv.innerHTML = page.getElementById('article-body').innerHTML;
+          const link = document.createElement('a');
+          link.href = '/posts/' + fileName.replace('.html', '');
+          link.textContent = 'Open this article on its own page';
+          link.style.cssText = 'display:inline-block;margin-top:16px;color:var(--accent-teal)';
+          readerDiv.append(link);
         })
         .catch(err => {
           readerDiv.innerHTML = '<p style="color: #ff5555;">Error: Failed to fetch the requested document.</p>';
@@ -997,6 +1003,9 @@
         lines[lines.length - 1].el.classList.add('typing');
       })();
     }
+
+    // relevantgrc.github.io/#blog opens the Blog section
+    if (location.hash === '#blog') switchView('posts-view');
   </script>
 
 </body>
