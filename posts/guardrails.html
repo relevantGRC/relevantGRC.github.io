@@ -75,13 +75,13 @@ jobs:
   guardrails:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: pip install checkov
       - run: &gt;
-          checkov -d . -o json
+          checkov -d . --compact --quiet
+          -o cli -o json --output-file-path console,checkov-results.json
           --check CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV2_AWS_6
-          &gt; checkov-results.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: checkov-results
@@ -89,7 +89,7 @@ jobs:
 
 <p>Then open your branch protection settings and make the <code>guardrails</code> check required. Without that step, people can see the failure and merge anyway.</p>
 
-<p>The last step saves the result whether the check passes or fails. The file shows what was tested and what happened, and the GitHub run shows when. That is audit evidence without a screenshot. GitHub deletes these files after a while (90 days by default), so copy them somewhere that lasts if your audit covers a full year.</p>
+<p>When the check fails, the log names the rule, the bucket and the lines to fix. The last step saves the result whether the check passes or fails. The file shows what was tested and what happened, and the GitHub run shows when. That is audit evidence without a screenshot. GitHub deletes these files after a while (90 days by default), so copy them somewhere that lasts if your audit covers a full year.</p>
 
 <h4>Link the rule to your controls</h4>
 
