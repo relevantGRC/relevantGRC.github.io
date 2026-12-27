@@ -1,0 +1,78 @@
+---
+layout: article
+slug: vendor-risk-check
+title: "How to Check a Vendor Before You Trust Them"
+description: "Four plain steps for checking a supplier: decide who matters, ask for proof, read it properly, and keep checking."
+---
+{% raw %}<h3>How to Check a Vendor Before You Trust Them</h3>
+<p style="color: var(--text-dark); font-size: 11px; margin-bottom: 12px;">Published: December 27, 2026</p>
+
+<style>
+  .article h4 { font-size: 16px; font-weight: 700; margin: 28px 0 10px; }
+  .article p, .article ul, .article ol, .article .scroll { margin: 0 0 12px; }
+  .article ul, .article ol { padding-left: 22px; }
+  .article pre { margin: 0 0 14px; padding: 12px; border: 1px solid #2a2f3a; border-radius: 6px; overflow-x: auto; }
+  .article .scroll { overflow-x: auto; }
+  .article th, .article td { text-align: left; vertical-align: top; padding: 4px 16px 4px 0; }
+  .article a { color: var(--accent-teal); }
+</style>
+<div class="article">
+
+<p>Picture an HR manager who finds a new payroll app. It is cheap, the demo looks great, and it goes live on Monday. By lunchtime it holds every employee's name, salary and bank account number.</p>
+
+<p>On Friday someone asks a simple question: "Who checked them?" Nobody did. HR thought IT had. IT heard about the app on Tuesday.</p>
+
+<p>Nothing has been hacked in this story. That is the point. The best time to check a vendor is while nothing is wrong and you can still say no.</p>
+
+<h4>Start with what they can touch</h4>
+
+<p>You don't need to check every vendor the same way. Ask two questions about each one. What can they see or reach? What stops working if they go down?</p>
+
+<p>The company that sells the office chairs can see a delivery address. The cleaning company looks harmless too, until you remember it has a key to the server room. The payroll app holds bank details, and if it fails, nobody gets paid.</p>
+
+<p>So the chairs need no more than a line on a list. The cleaners need a short talk about keys. The payroll app gets the full check.</p>
+
+<p>People often sort vendors by how much they cost. Price tells you very little. A free tool with a copy of your customer list matters more than an expensive printer contract.</p>
+
+<h4>Ask for proof</h4>
+
+<p>Every vendor will tell you they take security seriously. Ask for something you can read. For the payroll app, the HR manager could send this:</p>
+
+<ol>
+  <li>Do you have an independent security report or certificate, such as SOC 2 or ISO 27001? Please send the latest one.</li>
+  <li>Who in your company can see our data, and how do they sign in?</li>
+  <li>Which other companies do you pass our data to?</li>
+  <li>If you have a security incident, how soon will you tell us, and who will call?</li>
+  <li>When we leave, how do we get our data back, and when do you delete your copy?</li>
+</ol>
+
+<p>Notice how the vendor answers, as well as what they say. A clear "we don't have that yet, here is what we do instead" is worth more than ten pages of sales talk.</p>
+
+<h4>Read what they send</h4>
+
+<p>This is the step people skip. The report arrives, someone saves it in a folder, and the box gets ticked.</p>
+
+<p>Say the payroll vendor sends an ISO 27001 certificate. Look at the scope, the line that says what the certificate covers. If it covers their head office and says nothing about the payroll app, it doesn't answer your question.</p>
+
+<p>If they send a SOC 2 report, check the dates it covers, then find the exceptions. Those are the places where the auditor tested something and it didn't work as it should. One exception is not a reason to walk away. Ask what they did about it.</p>
+
+<p>Then write down what you found in a few lines: "Certificate is current but doesn't cover the app. Two staff can see bank details. They will tell us about an incident, but the contract doesn't say how fast." That last line is a gap, and now you can fix it before you sign.</p>
+
+<h4>Decide, then put a date on it</h4>
+
+<p>You have three honest choices: use them, use them once something is fixed, or don't use them. Pick one and write down who decided. For the payroll app it might be "yes, once the contract says how quickly they must tell us about an incident."</p>
+
+<p>Then set a date to look again. Vendors change. They get bought, they move your data to a new supplier, or the certificate runs out. For a vendor holding bank details, once a year is a sensible start. For the chairs, look again only if something changes.</p>
+
+<p>Remember the ending too. When you stop using a vendor, close their accounts, collect the keys and get it in writing that your data is gone.</p>
+
+<h4>Try it this week</h4>
+
+<ol>
+  <li>List five vendors your team uses, including the free tools.</li>
+  <li>Next to each one, write what they can see and what stops if they go down.</li>
+  <li>Pick the one that worries you most and send them the five questions.</li>
+  <li>Put the date of your next check in your calendar.</li>
+</ol>
+</div>
+{% endraw %}
