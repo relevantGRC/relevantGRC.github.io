@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy | Nathaniel Konu</title>
+  <meta name="description" content="How this website and my private YouTube assistant handle information.">
+  <link rel="canonical" href="https://relevantgrc.github.io/privacy">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0d0e11; --card-bg: #171a21; --accent-teal: #00f5d4; --text: #f8fafc; --text-muted: #94a3b8; --text-dark: #94a3b8; --mono: 'JetBrains Mono', monospace; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: radial-gradient(60vmax 40vmax at 85% -10%, rgba(139,92,246,0.20), transparent 70%) no-repeat var(--bg); color: var(--text); font: 16px/1.7 'Inter', sans-serif; }
+    .page { max-width: 760px; margin: 0 auto; padding: 24px 24px 64px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .me { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; line-height: 1.3; }
+    .me img { width: 44px; height: 44px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #8b5cf6, var(--accent-teal)); }
+    .me strong { display: block; font-size: 15px; }
+    .me small, .top > a:last-child { font-size: 13px; color: var(--text-muted); }
+    #article-body h3 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 800; margin-bottom: 12px; }
+    #article-body h3 + p { font-size: 13px !important; margin-bottom: 28px !important; }
+    #article-body .article h4 { font-size: 21px; line-height: 1.35; margin: 40px 0 12px; }
+    #article-body .article h5 { font-size: 17px; margin: 26px 0 8px; }
+    #article-body .article p, #article-body .article ul, #article-body .article ol { margin-bottom: 16px; }
+    #article-body .article table { display: block; overflow-x: auto; font-size: 14px; }
+    #article-body pre, #article-body code { font-family: var(--mono); font-size: 13.5px; }
+    #article-body :not(pre) > code { background: var(--card-bg); padding: 2px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+    #article-body pre { background: #0a0b0e; line-height: 1.6; }
+    a { color: var(--accent-teal); }
+    a:focus-visible { outline: 2px solid var(--accent-teal); outline-offset: 3px; }
+    .next { margin-top: 56px; padding: 24px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+    .next p { margin-bottom: 14px; }
+    .next a { display: inline-block; margin: 0 20px 6px 0; }
+    article h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.2; letter-spacing: -0.02em; font-weight: 800; margin-bottom: 12px; }
+    article h2 { font-size: 21px; margin: 40px 0 12px; }
+    article p, article ul { margin-bottom: 16px; }
+    article ul { padding-left: 22px; }
+    .when { font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="me" href="/"><img src="/photo.jpg" alt=""><span><strong>Nathaniel Konu</strong><small>GRC Engineer and Teacher</small></span></a>
+      <a href="/">Home</a>
+    </header>
+    <main>
+<article>
+<h1>Privacy</h1>
+<p class="when">Last changed: 1 January 2027</p>
+<p>This page covers two things: this website, and Jarvis, a private assistant I built for myself that looks after my own YouTube channel.</p>
+
+<h2>This website</h2>
+<ul>
+<li>I don't use tracking or advertising cookies, and there are no forms or accounts here.</li>
+<li>The site is hosted on GitHub Pages, and its fonts come from Google Fonts. Both can see your internet address when a page loads.</li>
+<li>The home page shows YouTube videos. YouTube may set its own cookies when they load or play.</li>
+<li>If you email me, I use your message only to answer you.</li>
+</ul>
+
+<h2>Jarvis and YouTube</h2>
+<p>Jarvis runs on my own computer. I am its only user, and it connects only to my own channel, <a href="https://www.youtube.com/@relevantGRC">relevantGRC</a>. It isn't offered to anyone else.</p>
+<p><strong>What it uses.</strong> With my permission it uses YouTube's official services to:</p>
+<ul>
+<li>read my channel's totals: views, watch time, subscribers, and the countries, devices and search words YouTube reports;</li>
+<li>read the public comments on my videos;</li>
+<li>upload my videos and edit their titles, descriptions and thumbnails when I ask.</li>
+</ul>
+<p>YouTube doesn't tell it who watched a video, and it doesn't try to find out.</p>
+<p><strong>Where it is kept.</strong> The sign-in and the channel totals are kept on my computer. I don't sell YouTube data, use it for adverts, or use it to train AI models.</p>
+<p><strong>How to end it.</strong> I can remove its access at any time in my <a href="https://myaccount.google.com/permissions">Google Account</a>.</p>
+<p>Jarvis uses YouTube API Services. <a href="https://www.youtube.com/t/terms">YouTube's Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> apply to them. Its use of information from Google follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>Questions</h2>
+<p>Email me with the button on the <a href="/">home page</a>, or write to me on <a href="https://www.linkedin.com/in/nkonu/">LinkedIn</a>. If this page changes, I'll change the date at the top.</p>
+</article>
+    </main>
+  </div>
+</body>
+</html>
